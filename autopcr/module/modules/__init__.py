@@ -104,6 +104,8 @@ daily_modules = ModuleList(
         hatsune_gacha_exchange,
         hatsune_mission_accept2,
 
+        jjc_daily,
+        pjjc_daily,
         # unit_equip_enhance_up,
         # unit_skill_level_up,
 
@@ -227,10 +229,14 @@ tool_modules = ModuleList(
         missing_emblem,
         get_clan_support_unit,
         clear_my_party,
-        pjjc_def_shuffle_team,
-        pjjc_atk_shuffle_team,
         remove_cb_ex_equip,
         remove_cb_support,
         redeem_unit_swap,
+        jjc_back,
+        pjjc_back,
+        jjc_info,
+        pjjc_info,
+        pjjc_def_shuffle_team,
+        pjjc_atk_shuffle_team,
     ]
 )
