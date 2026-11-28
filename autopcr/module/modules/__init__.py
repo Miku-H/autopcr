@@ -227,6 +227,8 @@ tool_modules = ModuleList(
         missing_emblem,
         get_clan_support_unit,
         clear_my_party,
+        pjjc_def_shuffle_team,
+        pjjc_atk_shuffle_team,
         remove_cb_ex_equip,
         remove_cb_support,
         redeem_unit_swap,

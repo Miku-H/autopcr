@@ -869,3 +869,67 @@ class return_jewel(Module):
         self._log(f"当前处于最大突破等级角色数: {count_max_level}")
         self._log(f"返钻数量: {return_jewel_count} (向上取整实际获得: {return_jewel_count_10})")
         self._log(f"当前box最多返钻数量: {max_return_jewel_count}")
+
+
+class ShuffleTeam(Module):
+    """把同一组队伍在各自槽位之间做随机错排（derangement，任何队伍都不会留在原位）。"""
+
+    def team_cnt(self) -> int: ...
+    def deck_num(self, num: int) -> ePartyType: ...
+
+    async def check_limit(self, client: pcrclient):
+        pass
+
+    def shuffle_candidate(self) -> List[List[int]]:
+        teams = [list(x) for x in itertools.permutations(range(self.team_cnt()))]
+        teams = [x for x in teams if all(x[i] != i for i in range(self.team_cnt()))]
+        return teams
+
+    async def do_task(self, client: pcrclient):
+        ids = random.choice(self.shuffle_candidate())
+        deck_list: List[DeckListData] = []
+        for i in range(self.team_cnt()):
+            deck_number = self.deck_num(i)
+            units = client.data.deck_list[deck_number]
+            units_id = [getattr(units, f"unit_id_{j + 1}") for j in range(5)]
+
+            deck = DeckListData()
+            deck_number = self.deck_num(ids[i])
+            deck.deck_number = deck_number
+            deck.unit_list = units_id
+            deck_list.append(deck)
+
+        await self.check_limit(client)
+        deck_list.sort(key=lambda x: x.deck_number)
+        self._log('\n'.join([f"{i} -> {j}" for i, j in enumerate(ids)]))
+        await client.deck_update_list(deck_list)
+
+
+class PJJCShuffleTeam(ShuffleTeam):
+    def team_cnt(self) -> int: return 3
+
+
+@description('将pjjc防守阵容随机错排，避免对手固定套路针对')
+@name('pjjc换防')
+@default(False)
+class pjjc_def_shuffle_team(PJJCShuffleTeam):
+    def deck_num(self, num: int) -> ePartyType: return getattr(ePartyType, f"GRAND_ARENA_DEF_{num + 1}")
+
+    async def check_limit(self, client: pcrclient):
+        info = await client.get_grand_arena_info()
+        limit_info = info.update_deck_times_limit
+        if limit_info.round_times == limit_info.round_max_limited_times:
+            ok_time = db.format_time(db.parse_time(limit_info.round_end_time))
+            raise AbortError(f"已达到换防次数上限{limit_info.round_max_limited_times}，请于{ok_time}后再试")
+        if limit_info.daily_times == limit_info.daily_max_limited_times:
+            raise AbortError(f"已达到换防次数上限{limit_info.daily_max_limited_times}，请于明日再试")
+        msg = f"{db.format_time(db.parse_time(limit_info.round_end_time))}刷新" if limit_info.round_times else ""
+        self._log(f'''本轮换防次数{limit_info.round_times}/{limit_info.round_max_limited_times}，{msg}
+今日换防次数{limit_info.daily_times}/{limit_info.daily_max_limited_times}''')
+
+
+@description('将pjjc进攻阵容随机错排')
+@name('pjjc换攻')
+@default(False)
+class pjjc_atk_shuffle_team(PJJCShuffleTeam):
+    def deck_num(self, num: int) -> ePartyType: return getattr(ePartyType, f"GRAND_ARENA_{num + 1}")
