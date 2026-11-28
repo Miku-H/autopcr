@@ -95,9 +95,9 @@ n3/h3 的 `6000` 阈值）是该提交的正常业务变更，不是被删功能
 
 | 脚本 | 覆盖 | 结果 |
 | --- | --- | --- |
-| `verify_restore.py` | pcrdapi 签名、缓存键往返、近似解判定、Wilson 评分、占位符、三队组合合法性 | 20/20 |
-| `verify_modules.py` | 8 个模块的注册分组/名称/默认值、配置项默认值、错排候选、ArenaQuery 接线 | 33/33 |
-| `verify_flow.py` | fake client 跑通 回刺/透视/换防/每日任务 共 8 条主流程 | 30/30 |
+| `verify_restore.py` | pcrdapi 签名、缓存键往返、近似解判定、Wilson 评分、占位符、三队组合合法性 | 22/22 |
+| `verify_modules.py` | 8 个模块的注册分组/名称/默认值、配置项默认值、错排候选、ArenaQuery 接线 | 47/47 |
+| `verify_flow.py` | fake client 跑通 回刺/透视/换防/每日任务 共 8 条主流程 | 31/31 |
 
 运行环境为 Python 3.13（项目目标 3.8–3.11），脚本内已对 `re.T`、`UnityPy`、缺 masterdata 的 `db` 做测试侧打桩，
 不改仓库代码。
