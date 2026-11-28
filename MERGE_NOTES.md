@@ -50,7 +50,7 @@
 
 ## 附加分支（默认不并入 merged）
 
-`feature/pjjc-random-defense`（`6b02b66`）：复原被 `fb65dee` 删除的 `pjjc换防` / `pjjc换攻`
+`feature/pjjc-random-defense`：复原被 `fb65dee` 删除的 `pjjc换防` / `pjjc换攻`
 （PJJC 三队随机错排 = 随机防守），并修掉上游原实现里内层 `for i` 遮蔽外层 `i`
 导致 `deck_num(ids[4])` 越界的 bug。默认 `@default(False)`，需手动触发。
 
